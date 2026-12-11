@@ -1,5 +1,5 @@
 context:
-  version: "1.7.1"
+  version: "2.0.0"
   feature_set: full-dynamic
   llvm_major: "20"
 
@@ -9,7 +9,7 @@ recipe:
 
 source:
   - url: https://github.com/marcomq/mq-bridge/archive/refs/tags/v${{ version }}.tar.gz
-    sha256: 91803da412cb4b60fd08f5e7c90fb8385f32850d89bb97d910c04cd0a86981c1
+    sha256: f832af41f9eef990a5339f3c5c23299694d5c579e7292fa5af0582f9e62f5cd2
     patches:
       - patches/0006-build-the-wheel-with-full-dynamic.patch
 
