@@ -62,7 +62,8 @@ outputs:
               - pnpm import
               - pnpm install --frozen-lockfile
               - pnpm run build:ui
-              - cp node_modules/@tauri-apps/api/LICENSE.spdx node_modules/@tauri-apps/api/LICENSE
+              # pnpm's license report expects a single LICENSE file for Tauri's two license texts.
+              - cat node_modules/@tauri-apps/api/LICENSE-MIT node_modules/@tauri-apps/api/LICENSE-APACHE-2.0 > node_modules/@tauri-apps/api/LICENSE
               - pnpm licenses list --json | pnpm-licenses generate-disclaimer --json-input --output-file ../../THIRDPARTY-node-app.txt
               - cargo fetch
               - cargo auditable install --path=crates/cli --root="$PREFIX" --no-track --locked --bins --no-default-features --features "${{ feature_set }}"
@@ -73,7 +74,7 @@ outputs:
               - call pnpm import
               - call pnpm install --frozen-lockfile
               - call pnpm run build:ui
-              - copy node_modules\@tauri-apps\api\LICENSE.spdx node_modules\@tauri-apps\api\LICENSE
+              - copy /Y /B node_modules\@tauri-apps\api\LICENSE-MIT+node_modules\@tauri-apps\api\LICENSE-APACHE-2.0 node_modules\@tauri-apps\api\LICENSE
               - call pnpm licenses list --json | pnpm-licenses generate-disclaimer --json-input --output-file ..\..\THIRDPARTY-node-app.txt
               - cargo fetch
               - cargo auditable install --path=crates/cli --root="%LIBRARY_PREFIX%" --no-track --locked --bins --no-default-features --features "${{ feature_set }}"
